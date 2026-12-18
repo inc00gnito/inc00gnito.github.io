@@ -66,11 +66,21 @@ def currently(profile):
 
 def bullets(achievements, indent):
     pad = " " * indent
-    return [
-        f"{pad}<li><b>{esc(a['title'])}.</b> {esc(a['text'])}</li>"
-        for a in achievements
-        if on_site(a) and a.get("text")
-    ]
+    out = []
+    for achievement in achievements:
+        if not on_site(achievement) or not achievement.get("text"):
+            continue
+        tech = achievement.get("tech", [])
+        tech_line = (
+            f'<small class="achievement-tech">Tech: {esc(" · ".join(tech))}</small>'
+            if tech
+            else ""
+        )
+        out.append(
+            f"{pad}<li><b>{esc(achievement['title'])}.</b> "
+            f"{esc(achievement['text'])}{tech_line}</li>"
+        )
+    return out
 
 
 def experience(data):
