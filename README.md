@@ -10,14 +10,15 @@ The CV sections are rendered from `cv-data/` by a small Python script during dep
 - `site/` - the website (`index.html`, `style.css`, `script.js`)
 - `cv-data/` - CV knowledge base in YAML; the site's CV sections are generated from it (see its README)
 - `tools/build_site.py` - renders `cv-data/` into `site/index.html` during deployment
-- `.github/agents/cv-assistant.agent.md` - Copilot agent that maintains `cv-data/` and builds tailored CVs
+- `.github/agents/cv-assistant.agent.md` - Copilot agent that maintains `cv-data/`, reviews job offers and builds tailored CVs
+- `.github/skills/job-offer-review/SKILL.md` - workflow for reviewing offer fit and deciding how to tailor a CV
 - `.github/workflows/pages.yml` - deploys `site/` to GitHub Pages
 - `.github/workflows/release.yml` - auto-tags and creates GitHub Releases (logic lives in `.github/scripts/`, one script per step)
 
 ## Updating the CV
 
 1. Run the `cv-assistant` agent in **interactive** mode (`copilot --agent cv-assistant`, or `/agent` in a session). It interviews you about new work, tools and skills, then updates only `cv-data/`. Autopilot won't work because it needs your answers.
-2. Optional: ask it for a tailored CV from a job posting; the result is written to `out/` (git-ignored).
+2. Optional: ask it to review a job offer against your experience, or request a tailored CV from a job posting; CVs are written to `out/` (git-ignored).
 3. Commit and push. GitHub Actions regenerates the site sections from `cv-data/` on deploy.
 
 The agent never edits `site/` and only runs the preview when asked.
