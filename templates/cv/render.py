@@ -31,6 +31,15 @@ ICONS = {
 env = jinja2.Environment(loader=jinja2.FileSystemLoader(HERE), autoescape=True)
 
 
+def bold(value):
+    """Escape the text, then turn **phrase** into <strong>phrase</strong>."""
+    escaped = str(jinja2.utils.markupsafe.escape(value or ""))
+    return jinja2.utils.markupsafe.Markup(re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", escaped))
+
+
+env.filters["bold"] = bold
+
+
 def headless(*args):
     return subprocess.run([BROWSER, "--headless", "--disable-gpu", *args], check=True,
                           capture_output=True, text=True, encoding="utf-8").stdout

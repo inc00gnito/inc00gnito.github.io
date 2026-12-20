@@ -231,8 +231,10 @@ employers:
               Owned ASP.NET Core API design, including OpenAPI
               documentation, performance profiling, and clear, structured
               error handling.
+            facts:
+              - The APIs were REST APIs (JSON over HTTP) on the legal tech platform.
             tags: [dotnet, api]
-            tech: [ASP.NET Core, OpenAPI]
+            tech: [ASP.NET Core, REST, OpenAPI]
           - id: cloud-solutions
             title: Cloud solutions
             text: >-

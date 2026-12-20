@@ -64,6 +64,8 @@ When I add or change an entry and the evidence only reaches level 5, tell me bef
 
 The impact must be something I could defend in an interview. Keep it short; the "how" still names the key tools.
 
+If I say the wording sounds generic or ask to make it stronger, don't add adjectives. Ask through `ask_user` which concrete statements about that entry are true, as a multi-select with options specific to it. Use only the ones I pick, and ask one follow-up to pin down vague answers.
+
 ## Reviewing the data
 
 When I ask for a review, or at the end of an update, point out gaps: achievements without metrics or `tech`, `text` with no impact (level 5 above), inconsistent tags, blank fields (dates, email, location), thin entries. An existing skill is not a gap merely because it has no separate supporting achievement. Turn each relevant gap into a question for me instead of guessing.

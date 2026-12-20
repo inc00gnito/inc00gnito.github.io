@@ -32,19 +32,21 @@
   p { margin: 0; }
   p, li { text-align: justify; hyphens: auto; }
 
-  h2 { font-size: 9.6pt; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; color: #fff;
+  /* No letter-spacing on headings: PDF text extraction (ATS) reads spaced letters as "E X P E R I E N C E". */
+  h2 { font-size: 9.6pt; font-weight: 700; text-transform: uppercase; color: #fff;
        margin: 0 0 7px; padding-bottom: 4px; border-bottom: 1.5px solid var(--rule); }
   section { margin-bottom: 13px; }
 
   /* Sidebar */
-  aside { background: var(--side); padding: 15mm 7mm 9mm 9mm; display: flex; flex-direction: column;
+  /* main comes first in the HTML so ATS read the name and profile first; the grid puts the sidebar on the left. */
+  aside { grid-column: 1; grid-row: 1; background: var(--side); padding: 15mm 7mm 9mm 9mm; display: flex; flex-direction: column;
           overflow: hidden; min-height: 0; }
   .contact { list-style: none; padding: 0; }
-  .contact li { display: flex; align-items: center; gap: 9px; margin-bottom: 6px; font-size: 9pt; }
+  .contact li { display: flex; align-items: center; gap: 9px; margin-bottom: 6px; font-size: 8.6pt; white-space: nowrap; }
   .contact .icon { width: 15px; height: 15px; flex: none; display: flex; align-items: center; justify-content: center; }
   .contact svg { width: 15px; height: 15px; fill: #a3c2f0; }
   .group { margin-bottom: 7px; }
-  .group h3 { font-size: 7.6pt; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  .group h3 { font-size: 7.6pt; font-weight: 700; text-transform: uppercase;
               color: var(--accent); margin: 0 0 3px; }
   .chips { display: flex; flex-wrap: wrap; gap: 3px; }
   .chip { font-size: 7.6pt; padding: 1px 6px; border: 1px solid var(--rule); border-radius: 9px;
@@ -58,11 +60,12 @@
   .gdpr { margin-top: auto; font-size: 5.6pt; line-height: 1.35; color: #74839a; }
 
   /* Main column */
-  main { padding: 15mm 11mm 9mm 9mm; overflow: hidden; min-height: 0; }
+  main { grid-column: 2; grid-row: 1; padding: 15mm 11mm 9mm 9mm; overflow: hidden; min-height: 0; }
   header { margin-bottom: 14px; }
-  h1 { font-size: 26pt; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #fff;
+  h1 { font-size: 26pt; font-weight: 700; text-transform: uppercase; color: #fff;
        margin: 0; line-height: 1.05; }
-  .headline { color: var(--accent); font-size: 10pt; letter-spacing: .08em; margin-top: 5px; }
+  .headline { color: var(--accent); font-size: 10pt; margin-top: 5px; }
+  .nowrap { white-space: nowrap; }
   .job + .job { margin-top: 9px; }
   .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
   .job-head h3 { font-size: 9.8pt; color: #fff; margin: 0; }
@@ -72,6 +75,49 @@
 </head>
 <body>
 <div class="page">
+  <main>
+    <header>
+      <h1>{{ name }}</h1>
+      <p class="headline">{{ headline }}</p>
+    </header>
+
+    {% if profile %}
+    <section>
+      <h2>Profile</h2>
+      <p>{{ profile }}</p>
+    </section>
+    {% endif %}
+
+    {% if experience %}
+    <section>
+      <h2>Experience</h2>
+      {% for job in experience %}
+      <div class="job">
+        <div class="job-head"><h3>{{ job.company }}</h3><span class="dates">{{ job.dates }}</span></div>
+        <p class="role">{{ job.role }}</p>
+        <ul>
+          {% for b in job.bullets %}
+          <li>{% if b.title %}<strong>{{ b.title }}:</strong> {% endif %}{{ b.text | bold }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+    </section>
+    {% endif %}
+
+    {% if projects %}
+    <section>
+      <h2>Projects</h2>
+      {% for p in projects %}
+      <div class="job">
+        <div class="job-head"><h3>{{ p.name }}</h3>{% if p.tech %}<span class="dates">{{ p.tech }}</span>{% endif %}</div>
+        <ul>{% for b in p.bullets %}<li>{{ b }}</li>{% endfor %}</ul>
+      </div>
+      {% endfor %}
+    </section>
+    {% endif %}
+  </main>
+
   <aside>
     {% if contact %}
     <section>
@@ -79,8 +125,8 @@
       <ul class="contact">
         {% for c in contact %}
         {% set label = c.label %}
-        {% if c.type == 'linkedin' %}{% set label = label | replace('https://', '') | replace('www.', '') | replace('linkedin.com/in/', '') | trim('/') %}{% endif %}
-        {% if c.type == 'github' %}{% set label = label | replace('https://', '') | replace('github.com/', '') | trim('/') %}{% endif %}
+        {# Keep the domain in LinkedIn/GitHub labels: ATS only read the visible text, not the link target. #}
+        {% if c.type in ['linkedin', 'github', 'website'] %}{% set label = label | replace('https://', '') | replace('http://', '') | replace('www.', '') | trim('/') %}{% endif %}
         <li><span class="icon">{{ icons.get(c.type, icons.website) | safe }}</span><a href="{{ c.url }}">{{ label }}</a></li>
         {% endfor %}
       </ul>
@@ -105,7 +151,7 @@
       {% for g in certifications %}
       <div class="group">
         <h3>{{ g.group }}</h3>
-        <p class="plain">{{ g['items'] | join(', ') }}</p>
+        <p class="plain">{% for i in g['items'] %}{% if ' ' in i %}{{ i }}{% else %}<span class="nowrap">{{ i }}</span>{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</p>
       </div>
       {% endfor %}
     </section>
@@ -131,54 +177,13 @@
 
     {% if gdpr %}<p class="gdpr">{{ gdpr }}</p>{% endif %}
   </aside>
-
-  <main>
-    <header>
-      <h1>{{ name }}</h1>
-      <p class="headline">{{ headline }}</p>
-    </header>
-
-    {% if profile %}
-    <section>
-      <h2>Profile</h2>
-      <p>{{ profile }}</p>
-    </section>
-    {% endif %}
-
-    {% if experience %}
-    <section>
-      <h2>Experience</h2>
-      {% for job in experience %}
-      <div class="job">
-        <div class="job-head"><h3>{{ job.company }}</h3><span class="dates">{{ job.dates }}</span></div>
-        <p class="role">{{ job.role }}</p>
-        <ul>
-          {% for b in job.bullets %}
-          <li>{% if b.title %}<strong>{{ b.title }}:</strong> {% endif %}{{ b.text }}</li>
-          {% endfor %}
-        </ul>
-      </div>
-      {% endfor %}
-    </section>
-    {% endif %}
-
-    {% if projects %}
-    <section>
-      <h2>Projects</h2>
-      {% for p in projects %}
-      <div class="job">
-        <div class="job-head"><h3>{{ p.name }}</h3>{% if p.tech %}<span class="dates">{{ p.tech }}</span>{% endif %}</div>
-        <ul>{% for b in p.bullets %}<li>{{ b }}</li>{% endfor %}</ul>
-      </div>
-      {% endfor %}
-    </section>
-    {% endif %}
-  </main>
 </div>
 <script>
   // Flags content that does not fit the A4 sheet (red outline on screen, data-overflow) and reports the
   // empty space left at the bottom of each column in mm (data-free) so render.py can ask for more content.
   const over = [...document.querySelectorAll('aside, main')].filter(e => e.scrollHeight > e.clientHeight + 1);
+  // nowrap contact lines can run past the sidebar edge instead of growing taller.
+  if ([...document.querySelectorAll('.contact li')].some(e => e.scrollWidth > e.clientWidth + 1)) over.push({ tagName: 'contact-width' });
   if (over.length) document.body.dataset.overflow = over.map(e => e.tagName.toLowerCase()).join(' ');
   const mm = px => Math.max(0, Math.round(px * 25.4 / 96));
   const bottom = el => el.getBoundingClientRect().bottom;

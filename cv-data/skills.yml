@@ -7,7 +7,8 @@ groups:
     skills: [C#, Python, TypeScript, JavaScript, PowerShell, Bash, HCL, SQL (T-SQL)]
   - name: Frameworks & Data
     # .NET Framework: the Sygnity billing software ran on it.
-    skills: [.NET, .NET Framework, EF Core, SQL Server, Azure Cosmos DB, Angular, Vue]
+    # REST APIs: ASP.NET Core REST/JSON APIs on the legal-tech platform (see experience apis).
+    skills: [.NET, .NET Framework, ASP.NET Core, REST APIs, EF Core, SQL Server, Azure Cosmos DB, Angular, Vue]
   - name: Cloud & DevOps
     # GitHub Apps: created and managed at SoftwareOne for cross-org CI/CD repo access and automated branch protection (see experience github-apps).
     # Service Bus, Logic Apps, Functions, Storage, Application Insights, Log Analytics: order orchestration service (see experience order-orchestration).
