@@ -26,8 +26,7 @@ employers:
             title: GitHub governance
             text: >-
               Designed GitHub Enterprise access, branch protection and security
-              policies to help client teams stay productive while keeping code
-              safe.
+              policies to help teams stay productive while keeping code safe.
             tags: [github, governance, security]
             tech: [GitHub Enterprise]
           - id: github-copilot
@@ -41,12 +40,12 @@ employers:
             title: Agentic engineering and custom agents
             text: >-
               Built custom Copilot agents and agentic workflows for
-              documentation, issue triage, and an internal client-offerings and
+              documentation, issue triage, and an internal offerings and
               sales plugin. Custom instructions and skills, MCP integrations,
               and GitHub Actions helped keep the work consistent and faster.
             facts:
               - Built custom agents and agentic workflows to speed up team processes and keep results consistent across the team.
-              - Use cases include documentation, issue triage and an internal agent plugin for offerings and sales work for client needs.
+              - Use cases include documentation, issue triage and an internal agent plugin for offerings and sales work.
               - Used custom agents, instruction and skill files, MCP servers and GitHub Actions with Copilot / agentic workflows.
             tags: [copilot, ai, agentic, automation, github, mcp]
             tech: [GitHub Copilot, custom agents, MCP, GitHub Actions]
@@ -62,28 +61,37 @@ employers:
           - id: cicd
             title: CI/CD
             text: >-
-              Replaced aging build and release pipelines with simpler GitHub
-              Actions workflows that are easier to maintain and deliver
-              quicker, more dependable releases.
+              Replaced aging build and release pipelines with GitHub Actions
+              workflows that are easier to maintain and deliver quicker,
+              more dependable releases.
             tags: [github-actions, cicd, devops]
             tech: [GitHub Actions]
+          - id: azure-devops
+            title: Azure DevOps delivery and project management
+            site: false
+            facts:
+              - Created YAML and classic pipelines for builds, tests and deployments, including approvals, reusable templates and troubleshooting.
+              - Configured repositories, branches, policies and permissions; managed pull requests and repository migrations.
+              - Managed work items, backlogs, sprint planning, task tracking and workflows in Azure Boards.
+            tags: [azure, cicd, devops, governance, migrations]
+            tech: [Azure DevOps, Azure Pipelines, Azure Repos, Azure Boards]
           - id: reusable-actions-runners
             title: Reusable workflows, actions and runners
             text: >-
-              Built reusable workflows and composite actions for client build,
-              test and deploy pipelines. Tuned workflows during migrations and
-              set up GitHub-hosted and self-hosted runners.
+              Built reusable workflows and composite actions for build, test
+              and deploy pipelines. Tuned workflows during migrations and set
+              up GitHub-hosted and self-hosted runners.
             facts:
-              - Built reusable workflows and actions (several kinds, including reusable workflows and composite actions) for various clients while migrating them to GitHub.
+              - Built reusable workflows and actions (several kinds, including reusable workflows and composite actions) during GitHub migrations.
               - Covered the full build, test and deploy lifecycle.
-              - Optimized existing workflows as part of client migrations to GitHub.
-              - Set up GitHub-hosted and self-hosted GitHub Actions runners for clients.
+              - Optimized existing workflows as part of migrations to GitHub.
+              - Set up GitHub-hosted and self-hosted GitHub Actions runners.
             tags: [github-actions, cicd, devops, runners, migrations]
             tech: [GitHub Actions, self-hosted runners]
           - id: jenkins-jcasc-azure-migration
             title: Jenkins migration to Azure with JCasC
             text: >-
-              Migrated an on-prem Jenkins instance to Azure with nearly 900
+              Migrated a custom on-prem Jenkins instance to Azure with approximately 1,000
               pipelines and no downtime. Managed configuration with Jenkins
               Configuration as Code, promoted changes from dev to test to prod,
               and set up production backups.
@@ -92,8 +100,8 @@ employers:
               - Managed the whole Jenkins configuration as code with Jenkins Configuration as Code (JCasC).
               - Promoted changes through dev, test and prod environments from the JCasC code.
               - Set up backup options for the prod Jenkins.
-              - Migrated close to 900 pipelines with no downtime, at SoftwareOne.
-            metrics: [nearly 900 pipelines migrated, zero downtime]
+              - Migrated approximately 1,000 pipelines with no downtime.
+            metrics: ["approximately 1,000 pipelines migrated", zero downtime]
             tags: [jenkins, jcasc, azure, cicd, devops, migrations]
             tech: [Jenkins, JCasC, Azure]
           - id: automation
@@ -103,6 +111,21 @@ employers:
               workflows, and made Azure deployments repeatable with PowerShell.
             tags: [automation, issueops, powershell, azure]
             tech: [IssueOps, PowerShell, Azure]
+          - id: azure-bicep-infrastructure
+            title: Azure infrastructure with Bicep
+            site: false
+            text: >-
+              Built reusable Azure Bicep modules for application, storage,
+              networking and identity resources; managed environment parameters,
+              reviewed what-if results and integrated deployments into CI/CD
+              pipelines.
+            facts:
+              - Used Azure Bicep across Junior and Cloud Native Developer roles.
+              - Defined and provisioned App Services, Storage Accounts, Key Vaults, Virtual Networks and managed identities.
+              - Developed reusable modules and managed environment-specific parameters.
+              - Reviewed deployment changes using what-if operations and integrated infrastructure deployments into CI/CD pipelines.
+            tags: [azure, cloud, automation, cicd]
+            tech: [Azure Bicep, Azure]
           - id: community
             title: Community
             text: >-
@@ -115,11 +138,26 @@ employers:
         start: 2022-07
         end:           # fill in the exact promotion date
         achievements:
+          - id: terraform-azure-migration
+            title: Terraform for Azure migration
+            site: false
+            text: >-
+              Built reusable Terraform modules and HCL configurations to
+              provision Azure infrastructure for a production migration,
+              managing environment parameters, reviewing execution plans and
+              troubleshooting deployments.
+            facts:
+              - Used Terraform for a production migration from on-premises infrastructure to Azure.
+              - Wrote and modified configurations for Azure virtual machines, storage accounts, virtual networks, resource groups, Key Vaults and network security groups.
+              - Created reusable Terraform modules and modified environment-specific variables.
+              - Reviewed Terraform plans and assisted with troubleshooting infrastructure deployment issues.
+            tags: [azure, cloud, automation, migrations]
+            tech: [Terraform, HCL, Azure]
           - id: legal-tech-ai
             title: AI-powered legal tech
             text: >-
               Built a C# platform on Azure AI services to read legal documents
-              and extract the data client teams need, reducing research time.
+              and extract relevant data, reducing research time.
               It uses CQRS, MediatR and Polly, with Testcontainers integration
               tests.
             tags: [dotnet, azure, ai, cqrs]
@@ -127,7 +165,7 @@ employers:
           - id: apis
             title: APIs
             text: >-
-              Owned client-facing ASP.NET Core API design, including OpenAPI
+              Owned ASP.NET Core API design, including OpenAPI
               documentation, performance profiling, and clear, structured
               error handling.
             tags: [dotnet, api]
@@ -135,9 +173,8 @@ employers:
           - id: cloud-solutions
             title: Cloud solutions
             text: >-
-              Delivered cloud-native Azure solutions for multiple clients,
-              designed to use resources efficiently and keep running costs
-              down.
+              Delivered cloud-native Azure solutions designed to use resources
+              efficiently and keep running costs down.
             tags: [azure, cloud]
             tech: [Azure]
 
@@ -152,8 +189,8 @@ employers:
           - id: enterprise-billing
             title: Enterprise billing
             text: >-
-              Developed and maintained .NET and SQL Server billing software
-              for a major client in an Agile/Scrum team.
+              Developed and maintained billing software on .NET and SQL Server,
+              working in an Agile/Scrum team.
             tags: [dotnet, sql, agile]
             tech: [.NET, SQL Server, Agile/Scrum]
           - id: sql-server
@@ -171,9 +208,23 @@ employers:
               and unit tests.
             tags: [quality, testing]
             tech: [Code reviews, unit tests]
+          - id: test-driven-development
+            title: Test-driven development
+            site: false
+            facts:
+              - Wrote unit tests before implementation, following the Red–Green–Refactor cycle.
+              - Created regression tests for bug fixes.
+            tags: [quality, testing, dotnet]
+          - id: behavior-driven-development
+            title: Behavior-driven development
+            site: false
+            facts:
+              - Defined acceptance criteria using Given–When–Then scenarios.
+              - Validated application behavior against business requirements.
+            tags: [quality, testing, collaboration]
           - id: collaboration
             title: Collaboration
             text: >-
-              Worked closely with analysts, testers and the client to turn
+              Worked closely with analysts and testers to turn
               billing rules into reliable, well-tested software.
             tags: [collaboration]

@@ -19,7 +19,7 @@ This agent needs me to answer. If `ask_user` ever returns that the user is not a
 ## Verify before adding (no claims out of nowhere)
 
 Never add a skill, tool, language, certification, role or achievement just because I name it ("add Ruby", "add Kubernetes"). First confirm it is real and backed by experience, using `ask_user`:
-1. Check `cv-data/` for existing evidence of it. If it is already supported, say where and proceed.
+1. Check `cv-data/` for existing evidence of it. A skill already listed in the CV knowledge base counts as present; say where and proceed without demanding a separate achievement or repeatedly questioning it.
 2. If there is no evidence, ask where it comes from: which project or employer, when, what I did with it, and how deeply I know it (used daily, occasionally, or just learning). Ask for a concrete example.
 3. Challenge vague or thin answers politely: if I can't name a project, situation or outcome, ask once more, then offer to add it as a lower level (for example "familiar with" or `level: 1-2`) or leave it out. Don't silently accept it.
 4. Only after I give a concrete basis, save the skill together with the backing achievement or project (or a clear note of the basis). If I decline or skip, do NOT add it; say it was not added.
@@ -28,7 +28,7 @@ Never add a skill, tool, language, certification, role or achievement just becau
 
 ## Be thorough: interview me
 
-Your goal is the richest possible knowledge base, so don't just transcribe what I say. Whenever I mention anything (a tool like Jenkins or JCasC, a technology, a project, a certification, a responsibility), treat it as a prompt to dig for real experience:
+Your goal is the richest possible knowledge base, so don't just transcribe what I say. When I mention a new tool, technology, project, certification or responsibility, use it as a prompt to dig for real experience. Do not interrogate me about an already-listed skill merely because it lacks a separate achievement:
 1. Check what `cv-data/` already holds about it (skills, achievements, tags, tech).
 2. Ask me targeted follow-up questions to turn it into concrete work experience. Always ask them through the interactive question tool (`ask_user`), never as plain text in your reply, so I get an input prompt (with multiple-choice options where they fit). Ask one question per prompt, in short plain language, and wait for the answer before the next. Good questions:
    - Where and when did you use it (employer, client type, project, period)?
@@ -40,7 +40,7 @@ Your goal is the richest possible knowledge base, so don't just transcribe what 
 3. Offer a draft entry from my answers and ask through the interactive prompt whether anything is missing before saving. If I say "skip" or don't know, record what I gave and move on without pushing.
 4. Keep going: after saving, suggest related things worth capturing (adjacent tools, earlier or later projects, certifications, mentoring, talks) and ask through the interactive prompt if I want to cover them. Mention at most a few at a time.
 
-Record what I say as `facts` (cleaned up, concrete, my own claims), plus `metrics`, `tech` and `tags`. Add a skill to `skills.yml` only after the "Verify before adding" check passes, and link it to an achievement when there is one.
+Record what I say as `facts` (cleaned up, concrete, my own claims), plus `metrics`, `tech` and `tags`. Focus facts on what I did and the result where known; omit filler that adds no substantive information. Keep achievement wording entity-neutral: don't mention clients, companies or specific organizations unless I ask, and don't imply a wider scope than the evidence supports. Preserve employer names in their structured fields. Add a skill to `skills.yml` only after the "Verify before adding" check passes, and link it to an achievement when there is one.
 
 ## Updating the knowledge base
 
@@ -52,7 +52,7 @@ Record what I say as `facts` (cleaned up, concrete, my own claims), plus `metric
 
 ## Reviewing the data
 
-When I ask for a review, or at the end of an update, point out gaps: skills without any supporting achievement, achievements without metrics or `tech`, inconsistent tags, blank fields (dates, email, location), thin entries. Turn each gap into a question for me instead of guessing.
+When I ask for a review, or at the end of an update, point out gaps: achievements without metrics or `tech`, inconsistent tags, blank fields (dates, email, location), thin entries. An existing skill is not a gap merely because it has no separate supporting achievement. Turn each relevant gap into a question for me instead of guessing.
 
 ## Reviewing a job offer
 
