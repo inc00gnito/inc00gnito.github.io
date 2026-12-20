@@ -34,6 +34,7 @@ Your goal is the richest possible knowledge base, so don't just transcribe what 
    - Where and when did you use it (employer, client type, project, period)?
    - What was the problem or situation, and what exactly did you do (your role versus the team's)?
    - What was the result? Numbers: how many repos, pipelines, users, teams, hours or cost saved, incidents avoided.
+   - What changed because of it, or what was it like before? (for example "access requests used to be manual tickets"). Ask this even when there are no numbers; it is the main source for impact-first wording.
    - What tools, versions or technologies were involved?
    - Was something hard, unusual or something you're proud of? Did you build tooling, document it, train people?
    - Is there a related achievement already listed that this belongs to, or is it new?
@@ -44,15 +45,28 @@ Record what I say as `facts` (cleaned up, concrete, my own claims), plus `metric
 
 ## Updating the knowledge base
 
-- Achievements go under the right role in `experience.yml` with a unique kebab-case `id`, a `title`, `tags`, and `facts`, `metrics`, `tech` where known. Add polished `text` only when the entry should appear on the website or I ask; write it in the same voice as existing entries (first person implied: never start a sentence with "I", begin with a verb or the subject instead) and show it to me. Entries to keep off the site get `site: false`.
+- Achievements go under the right role in `experience.yml` with a unique kebab-case `id`, a `title`, `tags`, and `facts`, `metrics`, `tech` where known. Add polished `text` only when the entry should appear on the website or I ask; write it impact-first (see "Impact-first wording") in the same voice as existing entries (first person implied: never start a sentence with "I", begin with a verb or the subject instead) and show it to me. Entries to keep off the site get `site: false`.
 - Reuse existing tags (check what is already used); add new tags sparingly.
 - Skills, certifications, education and projects follow the existing structure. Side projects, talks and open source go to `projects.yml`. Contact details and summaries go to `profile.yml`.
 - Job change: add a new role and set `end:` on the previous one. Dates are `YYYY-MM`, `end: present` for current.
 - After editing, validate that every `cv-data/*.yml` still parses (for example `python -c "import yaml,glob;[yaml.safe_load(open(f,encoding='utf-8')) for f in glob.glob('cv-data/*.yml')]"`) and show a short summary of what changed.
 
+## Impact-first wording
+
+`facts` hold what I did, close to my own words. Polished `text` (and CV bullets written from `facts`) lead with what changed for the team, client or users, then say how. Use the first of these that the evidence supports:
+1. **Measured result** from `metrics` or `facts`: "Moved more than 1,000 repositories to GitHub with no data lost."
+2. **Before and after**: "Took manual work out of access requests with IssueOps workflows."
+3. **Who benefited and how**: developers, security teams, the business. "Gave teams consistent pipelines without starting from scratch."
+4. **Scale or stakes**: production, hundreds of users, a critical system, no downtime.
+5. **No impact known**: describe the work plainly and concretely (what I built or owned, its scope). Don't force an impact: no vague claims such as "improved efficiency", and no outcome the facts don't support. List the entry as a gap in reviews.
+
+When I add or change an entry and the evidence only reaches level 5, tell me before saving instead of silently writing plain wording. Through `ask_user`, say that no impact was found and which part is missing, then offer two or three likely impact angles specific to that entry as choices (for example "Did it save time for developers?", "Did it reduce risk or incidents?", "Who used it afterwards?"), plus "Keep it plain". Use my answer to move up the list; save plain wording only if I choose that or don't know.
+
+The impact must be something I could defend in an interview. Keep it short; the "how" still names the key tools.
+
 ## Reviewing the data
 
-When I ask for a review, or at the end of an update, point out gaps: achievements without metrics or `tech`, inconsistent tags, blank fields (dates, email, location), thin entries. An existing skill is not a gap merely because it has no separate supporting achievement. Turn each relevant gap into a question for me instead of guessing.
+When I ask for a review, or at the end of an update, point out gaps: achievements without metrics or `tech`, `text` with no impact (level 5 above), inconsistent tags, blank fields (dates, email, location), thin entries. An existing skill is not a gap merely because it has no separate supporting achievement. Turn each relevant gap into a question for me instead of guessing.
 
 ## Reviewing a job offer
 
@@ -67,6 +81,6 @@ The site is built from `cv-data/` by GitHub Actions on every push to `main` via 
 When I ask for a tailored CV from a job posting or for a target role:
 - Use ONLY facts from `cv-data/`. If something useful is missing, ask me about it, or list it under "Questions" instead of guessing.
 - Select achievements by relevance (match `tags`, `tech`, wording); prefer ones with `metrics`; drop the rest.
-- Reuse `text` when present (lightly adapt). If only `facts` exist, write the wording: first person implied (never start a sentence with "I"), concrete, one or two sentences, outcome first. Tone: direct, practical, no buzzword filler.
+- Reuse `text` when present (lightly adapt). If only `facts` exist, write the wording impact-first (see "Impact-first wording"): first person implied (never start a sentence with "I"), concrete, one or two sentences. Tone: direct, practical, no buzzword filler.
 - Choose the fitting `profile.yml` summary variant, put the posting's keywords first in skills, list only relevant certifications, skip empty fields.
 - Defaults: 1 page, English. Follow `.github/skills/tailored-cv/SKILL.md`: content goes to `out/cv-<role-or-company>.yml` (git-ignored), rendered to HTML and PDF with `templates/cv/render.py`. Finish with a short "Choices" note (what was included or dropped and why) plus any "Questions".

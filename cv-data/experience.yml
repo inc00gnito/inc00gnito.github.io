@@ -25,8 +25,8 @@ employers:
           - id: github-governance
             title: GitHub governance
             text: >-
-              Designed GitHub Enterprise access, branch protection and security
-              policies to help teams stay productive while keeping code safe.
+              Kept teams productive and code safe by designing GitHub Enterprise
+              access, branch protection and security policies.
             tags: [github, governance, security]
             tech: [GitHub Enterprise]
           - id: github-identity-sso
@@ -63,17 +63,17 @@ employers:
           - id: github-copilot
             title: GitHub Copilot
             text: >-
-              Helped teams adopt GitHub Copilot in their daily work, with
-              guardrails in place so developers could benefit.
+              Helped teams get real value from GitHub Copilot in their daily
+              work, with guardrails in place.
             tags: [github, copilot, ai]
             tech: [GitHub Copilot]
           - id: agentic-engineering
             title: Agentic engineering and custom agents
             text: >-
-              Built custom Copilot agents and agentic workflows for
-              documentation, issue triage, and an internal offerings and
-              sales plugin. Custom instructions and skills, MCP integrations,
-              and GitHub Actions helped keep the work consistent and faster.
+              Made documentation, issue triage and offerings and sales work
+              faster and more consistent across the team with custom Copilot
+              agents and agentic workflows, built with custom instructions and
+              skills, MCP integrations and GitHub Actions.
             facts:
               - Built custom agents and agentic workflows to speed up team processes and keep results consistent across the team.
               - Use cases include documentation, issue triage and an internal agent plugin for offerings and sales work.
@@ -83,8 +83,8 @@ employers:
           - id: migrations
             title: Migrations
             text: >-
-              Migrated more than 1,000 repositories from Azure DevOps, GitLab
-              and SVN to GitHub with no data lost. Built custom migration and
+              Moved more than 1,000 repositories from Azure DevOps, GitLab and
+              SVN to GitHub with no data lost, building custom migration and
               sync tooling where off-the-shelf tools fell short.
             tags: [github, migrations, tooling]
             metrics: ["1,000+ repositories migrated", zero data lost]
@@ -92,9 +92,9 @@ employers:
           - id: cicd
             title: CI/CD
             text: >-
-              Replaced aging build and release pipelines with GitHub Actions
-              workflows that are easier to maintain and deliver quicker,
-              more dependable releases.
+              Delivered quicker, more dependable releases by replacing aging
+              build and release pipelines with GitHub Actions workflows that
+              are easier to maintain.
             tags: [github-actions, cicd, devops]
             tech: [GitHub Actions]
           - id: azure-devops
@@ -109,9 +109,10 @@ employers:
           - id: reusable-actions-runners
             title: Reusable workflows, actions and runners
             text: >-
-              Built reusable workflows and composite actions for build, test
-              and deploy pipelines. Tuned workflows during migrations and set
-              up GitHub-hosted and self-hosted runners.
+              Gave teams consistent build, test and deploy pipelines without
+              starting from scratch, through reusable workflows and composite
+              actions. Tuned workflows during migrations and set up
+              GitHub-hosted and self-hosted runners.
             facts:
               - Built reusable workflows and actions (several kinds, including reusable workflows and composite actions) during GitHub migrations.
               - Covered the full build, test and deploy lifecycle.
@@ -122,10 +123,10 @@ employers:
           - id: jenkins-jcasc-azure-migration
             title: Jenkins migration to Azure with JCasC
             text: >-
-              Migrated a custom on-prem Jenkins instance to Azure with approximately 1,000
-              pipelines and no downtime. Managed configuration with Jenkins
-              Configuration as Code, promoted changes from dev to test to prod,
-              and set up production backups.
+              Moved a custom on-prem Jenkins with approximately 1,000 pipelines
+              to Azure with no downtime. Jenkins Configuration as Code kept every
+              change versioned and promoted from dev to test to prod, with
+              production backups in place.
             facts:
               - Migrated a custom on-prem Jenkins to an Azure-hosted Jenkins.
               - Managed the whole Jenkins configuration as code with Jenkins Configuration as Code (JCasC).
@@ -138,18 +139,19 @@ employers:
           - id: automation
             title: Automation
             text: >-
-              Automated access requests and release coordination with IssueOps
-              workflows, and made Azure deployments repeatable with PowerShell.
+              Took manual work out of access requests and release coordination
+              with IssueOps workflows, and made Azure deployments repeatable
+              with PowerShell.
             tags: [automation, issueops, powershell, azure]
             tech: [IssueOps, PowerShell, Azure]
           - id: azure-bicep-infrastructure
             title: Azure infrastructure with Bicep
             site: false
             text: >-
-              Built reusable Azure Bicep modules for application, storage,
-              networking and identity resources; managed environment parameters,
-              reviewed what-if results and integrated deployments into CI/CD
-              pipelines.
+              Made Azure environments repeatable and changes reviewable before
+              deployment, with reusable Bicep modules for application, storage,
+              networking and identity resources, environment parameters,
+              what-if reviews and CI/CD integration.
             facts:
               - Used Azure Bicep across Junior and Cloud Native Developer roles.
               - Defined and provisioned App Services, Storage Accounts, Key Vaults, Virtual Networks and managed identities.
@@ -160,9 +162,9 @@ employers:
           - id: community
             title: Community
             text: >-
-              An active, friendly voice in the internal engineering community:
-              answering questions, reviewing code, and sharing what has been
-              learned.
+              Helped colleagues get unstuck as an active, friendly voice in the
+              internal engineering community: answering questions, reviewing
+              code and sharing what has been learned.
             tags: [community, mentoring]
 
       - title: Junior Cloud Native Developer
@@ -173,10 +175,10 @@ employers:
             title: Terraform for Azure migration
             site: false
             text: >-
-              Built reusable Terraform modules and HCL configurations to
-              provision Azure infrastructure for a production migration,
-              managing environment parameters, reviewing execution plans and
-              troubleshooting deployments.
+              Made a production migration from on-premises to Azure repeatable
+              and reviewable with reusable Terraform modules and HCL
+              configurations, environment parameters and plan reviews, and
+              helped troubleshoot deployments.
             facts:
               - Used Terraform for a production migration from on-premises infrastructure to Azure.
               - Wrote and modified configurations for Azure virtual machines, storage accounts, virtual networks, resource groups, Key Vaults and network security groups.
@@ -187,10 +189,10 @@ employers:
           - id: legal-tech-ai
             title: AI-powered legal tech
             text: >-
-              Built a C# platform on Azure AI services to read legal documents
-              and extract relevant data, reducing research time.
-              It uses CQRS, MediatR and Polly, with Testcontainers integration
-              tests.
+              Reduced legal research time with a C# platform on Azure AI
+              services that reads legal documents and extracts relevant data.
+              Built with CQRS, MediatR and Polly, with Testcontainers
+              integration tests.
             tags: [dotnet, azure, ai, cqrs]
             tech: [C#, Azure AI Services, CQRS, MediatR, Polly, Testcontainers]
           - id: apis
@@ -204,8 +206,8 @@ employers:
           - id: cloud-solutions
             title: Cloud solutions
             text: >-
-              Delivered cloud-native Azure solutions designed to use resources
-              efficiently and keep running costs down.
+              Kept running costs down with cloud-native Azure solutions
+              designed to use resources efficiently.
             tags: [azure, cloud]
             tech: [Azure]
 
@@ -227,9 +229,9 @@ employers:
           - id: sql-server
             title: SQL Server
             text: >-
-              Optimized queries and stored procedures behind complex billing
-              calculations and reporting, keeping numbers accurate and reports
-              fast.
+              Kept billing numbers accurate and reports fast by optimizing the
+              queries and stored procedures behind complex billing calculations
+              and reporting.
             tags: [sql, performance]
             tech: [SQL Server]
           - id: quality
@@ -256,6 +258,6 @@ employers:
           - id: collaboration
             title: Collaboration
             text: >-
-              Worked closely with analysts and testers to turn
-              billing rules into reliable, well-tested software.
+              Turned billing rules into reliable, well-tested software by
+              working closely with analysts and testers.
             tags: [collaboration]

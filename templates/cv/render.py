@@ -38,7 +38,12 @@ def headless(*args):
 
 def render(src):
     src = pathlib.Path(src)
-    data = yaml.safe_load(src.read_text(encoding="utf-8"))
+    text = src.read_text(encoding="utf-8")
+    # "?" or U+FFFD inside a word means non-ASCII characters (dashes, dots) were lost when the file was written.
+    broken = sorted({m.group(0) for m in re.finditer(r"\w[?\ufffd]+\w|\w \? \w|\ufffd", text)})
+    if broken:
+        sys.exit(f"{src}: lost characters, e.g. {', '.join(broken[:5])}; rewrite the file as UTF-8")
+    data = yaml.safe_load(text)
     for key in OPTIONAL:
         data.setdefault(key, None)
     html = src.with_suffix(".html")

@@ -9,10 +9,11 @@ Use this workflow when the user asks for a tailored CV, a CV for a job offer or 
 
 1. **Target.** Identify the offer or role. If an offer review exists in the conversation, reuse its matches and gaps instead of reviewing again.
 2. **Phone number.** Always ask through `ask_user` which phone number to put on this CV, with a "No phone number" option. Put it only in this CV's `out/` file as a `phone` contact. Never save it to `cv-data/` or anywhere tracked: `cv-data/` feeds the public website. Treat an email address the same way unless it is already in `profile.yml`.
-3. **Write the content file.** Copy the structure of `templates/cv/example.yml` to `out/cv-<role-or-company>.yml` (git-ignored). Include the GDPR clause. Order everything by relevance to the target:
+3. **Write the content file.** Copy the structure of `templates/cv/example.yml` to `out/cv-<role-or-company>.yml` (git-ignored). Write and change it only with the file create/edit tools, never by piping text through PowerShell (Windows PowerShell turns "–", "·" and other non-ASCII characters into "?"). Include the GDPR clause. Order everything by relevance to the target:
    - Headline and profile from the fitting `profile.yml` summary variant, adapted to the role.
    - Skill groups and chips with the offer's keywords first; certifications with the relevant issuers first.
-   - Achievements per role, most relevant first. Reuse `text` when present; otherwise write it from `facts` (first person implied, outcome first, one or two sentences).
+   - One experience entry per employer, with the latest role title only as `role`. Never add promotion notes or earlier titles such as "(promoted from ...)"; merge earlier roles' achievements into that entry, keeping the employer's full date range.
+   - Achievements per role, most relevant first. Reuse `text` when present; otherwise write it from `facts` impact-first, following "Impact-first wording" in `.github/agents/cv-assistant.agent.md` (first person implied, one or two sentences).
 4. **Render.** Run `python templates/cv/render.py out/cv-<role-or-company>.yml`. It writes `.html` and `.pdf` next to the YAML file and reports the free space per column.
 5. **Fit the page exactly.** The CV is always one A4 page and must not look empty:
    - If it overflows, drop or shorten the least relevant items first, then render again.
