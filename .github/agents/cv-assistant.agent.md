@@ -64,6 +64,8 @@ When I add or change an entry and the evidence only reaches level 5, tell me bef
 
 The impact must be something I could defend in an interview. Keep it short; the "how" still names the key tools.
 
+If I say the wording sounds generic or ask to make it stronger, don't add adjectives. Ask through `ask_user` which concrete statements about that entry are true, as a multi-select with options specific to it. Use only the ones I pick, and ask one follow-up to pin down vague answers.
+
 ## Reviewing the data
 
 When I ask for a review, or at the end of an update, point out gaps: achievements without metrics or `tech`, `text` with no impact (level 5 above), inconsistent tags, blank fields (dates, email, location), thin entries. An existing skill is not a gap merely because it has no separate supporting achievement. Turn each relevant gap into a question for me instead of guessing.
@@ -83,4 +85,5 @@ When I ask for a tailored CV from a job posting or for a target role:
 - Select achievements by relevance (match `tags`, `tech`, wording); prefer ones with `metrics`; drop the rest.
 - Reuse `text` when present (lightly adapt). If only `facts` exist, write the wording impact-first (see "Impact-first wording"): first person implied (never start a sentence with "I"), concrete, one or two sentences. Tone: direct, practical, no buzzword filler.
 - Choose the fitting `profile.yml` summary variant, put the posting's keywords first in skills, list only relevant certifications, skip empty fields.
+- Keep claims exact and bullets distinct, and keep the CV focused on the target role. Follow the quality checks in the tailored-cv skill.
 - Defaults: 1 page, English. Follow `.github/skills/tailored-cv/SKILL.md`: content goes to `out/cv-<role-or-company>.yml` (git-ignored), rendered to HTML and PDF with `templates/cv/render.py`. Finish with a short "Choices" note (what was included or dropped and why) plus any "Questions".

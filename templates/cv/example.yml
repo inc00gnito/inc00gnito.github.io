@@ -31,7 +31,7 @@ experience:
     role: Job title
     dates: 2022-07 – present
     bullets:
-      - { title: Short label, text: What you did and the result. }
+      - { text: "What you did and **the key result**; wrap one or two key phrases in ** to bold them." }
       - { text: A bullet without a bold label. }
 
 projects:                      # optional
