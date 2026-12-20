@@ -40,8 +40,9 @@
   aside { background: var(--side); padding: 15mm 7mm 9mm 9mm; display: flex; flex-direction: column;
           overflow: hidden; min-height: 0; }
   .contact { list-style: none; padding: 0; }
-  .contact li { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
-  .contact svg { width: 11px; height: 11px; fill: var(--accent); flex: none; }
+  .contact li { display: flex; align-items: center; gap: 9px; margin-bottom: 6px; font-size: 9pt; }
+  .contact .icon { width: 15px; height: 15px; flex: none; display: flex; align-items: center; justify-content: center; }
+  .contact svg { width: 15px; height: 15px; fill: #a3c2f0; }
   .group { margin-bottom: 7px; }
   .group h3 { font-size: 7.6pt; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
               color: var(--accent); margin: 0 0 3px; }
@@ -77,7 +78,10 @@
       <h2>Contact</h2>
       <ul class="contact">
         {% for c in contact %}
-        <li>{{ icons.get(c.type, icons.website) | safe }}<a href="{{ c.url }}">{{ c.label }}</a></li>
+        {% set label = c.label %}
+        {% if c.type == 'linkedin' %}{% set label = label | replace('https://', '') | replace('www.', '') | replace('linkedin.com/in/', '') | trim('/') %}{% endif %}
+        {% if c.type == 'github' %}{% set label = label | replace('https://', '') | replace('github.com/', '') | trim('/') %}{% endif %}
+        <li><span class="icon">{{ icons.get(c.type, icons.website) | safe }}</span><a href="{{ c.url }}">{{ label }}</a></li>
         {% endfor %}
       </ul>
     </section>

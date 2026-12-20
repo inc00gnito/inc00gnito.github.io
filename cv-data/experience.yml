@@ -38,7 +38,16 @@ employers:
               - Handled the identity part of migrations to GitHub, including user mapping and mannequin reclaiming.
               - Done multiple times for different organizations, from small enterprises to enterprises with multiple organizations and hundreds of users.
             tags: [github, governance, security, migrations]
-            tech: [GitHub Enterprise, SAML SSO, Enterprise Managed Users (EMU), SCIM, Microsoft Entra ID]
+            tech: [GitHub Enterprise Cloud, SAML SSO, Enterprise Managed Users (EMU), SCIM, Microsoft Entra ID]
+          - id: github-apps
+            title: GitHub Apps for automation and compliance
+            facts:
+              - Created GitHub Apps and installed and managed apps on organizations, including permissions and repository access.
+              - Used a GitHub App in CI/CD to access private repositories across organizations, replacing personal access tokens.
+              - Used a GitHub App to enforce branch protection rules automatically, replacing manual configuration.
+            tags: [github, governance, automation, cicd, security]
+            tech: [GitHub Apps, GitHub Actions, GitHub Enterprise]
+            site: false
           - id: github-advanced-security
             title: GitHub Advanced Security rollout
             facts:
@@ -123,9 +132,10 @@ employers:
           - id: jenkins-jcasc-azure-migration
             title: Jenkins migration to Azure with JCasC
             text: >-
-              Moved a custom on-prem Jenkins with approximately 1,000 pipelines
-              to Azure with no downtime. Jenkins Configuration as Code kept every
-              change versioned and promoted from dev to test to prod, with
+              Migrated a custom on-premises Jenkins with approximately 1,000
+              pipelines to Azure with zero downtime. Managed all configuration as
+              code with Jenkins Configuration as Code (JCasC), releasing changes
+              through staged dev, test and production environments, with
               production backups in place.
             facts:
               - Migrated a custom on-prem Jenkins to an Azure-hosted Jenkins.
@@ -171,6 +181,26 @@ employers:
         start: 2022-07
         end:           # fill in the exact promotion date
         achievements:
+          - id: order-orchestration
+            title: Order orchestration service (.NET on Azure)
+            text: >-
+              Became the sole developer of a business-critical .NET
+              orchestration service on Azure that tracked and routed orders
+              between services, owning fixes, new features and production
+              incidents. Let L2 support resend failed orders themselves with a
+              C# tool, noticeably cutting L3 escalations.
+            facts:
+              - First project at SoftwareOne, about one year from the start of employment.
+              - Maintained a production .NET orchestration service for a large logistics client that tracked orders between services and routed them, receiving an order from one service, passing it to another for processing and returning the result to the sender.
+              - The service was business-critical; if it stopped, orders stopped flowing.
+              - Built on Azure Service Bus, Logic Apps, Azure Functions, Cosmos DB, Azure Storage and Key Vault, monitored with Application Insights and Log Analytics.
+              - Fixed issues and delivered small new features.
+              - Handled production incidents and investigations.
+              - Worked directly with the client's teams and the other service teams.
+              - Became the go-to person and then the only developer on the whole service for part of the project.
+              - Built a C# console tool that re-queued failed messages from Cosmos DB to Service Bus, so L2 support could resend failures without escalating to L3, which noticeably cut L3 tickets.
+            tags: [dotnet, azure, cloud, integration, support]
+            tech: [C#, .NET, Azure Service Bus, Azure Logic Apps, Azure Functions, Cosmos DB, Azure Storage, Azure Key Vault, Application Insights, Log Analytics]
           - id: terraform-azure-migration
             title: Terraform for Azure migration
             site: false
@@ -225,7 +255,7 @@ employers:
               Developed and maintained billing software on .NET and SQL Server,
               working in an Agile/Scrum team.
             tags: [dotnet, sql, agile]
-            tech: [.NET, SQL Server, Agile/Scrum]
+            tech: [.NET, .NET Framework, SQL Server, Agile/Scrum]
           - id: sql-server
             title: SQL Server
             text: >-
