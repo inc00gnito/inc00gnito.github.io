@@ -29,6 +29,37 @@ employers:
               policies to help teams stay productive while keeping code safe.
             tags: [github, governance, security]
             tech: [GitHub Enterprise]
+          - id: github-identity-sso
+            title: GitHub Enterprise identity and SSO
+            facts:
+              - Configured SAML SSO at enterprise and organization level, with Microsoft Entra ID as the identity provider.
+              - Set up Enterprise Managed Users (EMU) with SCIM user provisioning.
+              - Configured team sync, mapping identity provider groups to GitHub teams.
+              - Handled the identity part of migrations to GitHub, including user mapping and mannequin reclaiming.
+              - Done multiple times for different organizations, from small enterprises to enterprises with multiple organizations and hundreds of users.
+            tags: [github, governance, security, migrations]
+            tech: [GitHub Enterprise, SAML SSO, Enterprise Managed Users (EMU), SCIM, Microsoft Entra ID]
+          - id: github-advanced-security
+            title: GitHub Advanced Security rollout
+            facts:
+              - Rolled out GitHub Advanced Security at enterprise and organization scale using security configurations.
+              - Set up CodeQL code scanning with both default setup and advanced setup (custom workflows, languages and queries).
+              - Configured Dependabot alerts and security updates.
+              - Enabled secret scanning with push protection and custom patterns.
+              - Set up a triage process and security overview for teams.
+            tags: [github, security, governance]
+            tech: [GitHub Advanced Security, CodeQL, Dependabot, Secret scanning]
+          - id: cicd-security-gates
+            title: CI/CD security gates, approvals and secrets
+            facts:
+              - Configured GitHub environments for dev, test and prod with required reviewers, wait timers and deployment branch rules.
+              - Enforced required status checks through branch protection and repository and organization rulesets.
+              - Used CodeQL code scanning results as a merge gate and dependency review as a pull request gate.
+              - Set up approvals and checks in Azure DevOps.
+              - Managed secrets at GitHub organization, repository and environment level and consumed Azure Key Vault secrets in pipelines.
+              - Migrated secrets and service connections as part of CI/CD migrations.
+            tags: [github, github-actions, cicd, security, governance, migrations]
+            tech: [GitHub Actions, GitHub rulesets, CodeQL, Azure DevOps, Azure Key Vault]
           - id: github-copilot
             title: GitHub Copilot
             text: >-
@@ -57,7 +88,7 @@ employers:
               sync tooling where off-the-shelf tools fell short.
             tags: [github, migrations, tooling]
             metrics: ["1,000+ repositories migrated", zero data lost]
-            tech: [Azure DevOps, GitLab, SVN]
+            tech: [Azure DevOps, GitLab, SVN, Bash]
           - id: cicd
             title: CI/CD
             text: >-
@@ -87,7 +118,7 @@ employers:
               - Optimized existing workflows as part of migrations to GitHub.
               - Set up GitHub-hosted and self-hosted GitHub Actions runners.
             tags: [github-actions, cicd, devops, runners, migrations]
-            tech: [GitHub Actions, self-hosted runners]
+            tech: [GitHub Actions, self-hosted runners, Bash]
           - id: jenkins-jcasc-azure-migration
             title: Jenkins migration to Azure with JCasC
             text: >-

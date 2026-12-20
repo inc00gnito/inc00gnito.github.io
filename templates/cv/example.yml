@@ -1,0 +1,44 @@
+# CV content for templates/cv/cv.html. Copy this file to out/cv-<role-or-company>.yml, fill it in, then run:
+#   python templates/cv/render.py out/cv-<role-or-company>.yml
+# Every section except name and headline is optional; leave it out to hide it.
+
+name: Your Name
+headline: Target Role · Current Title
+
+contact:                       # type picks the icon: phone, email, linkedin, github, website, location
+  - { type: linkedin, label: linkedin.com/in/you, url: "https://www.linkedin.com/in/you" }
+  - { type: github, label: github.com/you, url: "https://github.com/you" }
+
+profile: >-
+  Two or three sentences on who you are and what you bring to this role.
+
+skills:                        # shown as chips in the sidebar; keep each group short
+  - group: Group name
+    items: [Skill one, Skill two, Skill three]
+
+certifications:
+  - group: Issuer
+    items: [Cert one, Cert two]
+
+education:
+  - { degree: MSc Computer Science, school: University name, years: "" }
+
+languages:
+  - { name: English, level: C1 }
+
+experience:
+  - company: Employer
+    role: Job title
+    dates: 2022-07 – present
+    bullets:
+      - { title: Short label, text: What you did and the result. }
+      - { text: A bullet without a bold label. }
+
+projects:                      # optional
+  - name: Project name
+    tech: Tech · stack
+    bullets: [What it is and what you built.]
+
+gdpr: >-
+  I hereby consent to the processing of my personal data included in this application for the purposes of the
+  recruitment process, in accordance with Regulation (EU) 2016/679 (GDPR).

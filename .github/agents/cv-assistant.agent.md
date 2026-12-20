@@ -69,4 +69,4 @@ When I ask for a tailored CV from a job posting or for a target role:
 - Select achievements by relevance (match `tags`, `tech`, wording); prefer ones with `metrics`; drop the rest.
 - Reuse `text` when present (lightly adapt). If only `facts` exist, write the wording: first person implied (never start a sentence with "I"), concrete, one or two sentences, outcome first. Tone: direct, practical, no buzzword filler.
 - Choose the fitting `profile.yml` summary variant, put the posting's keywords first in skills, list only relevant certifications, skip empty fields.
-- Defaults: 1 page, English, Markdown. Save to `out/cv-<role-or-company>.md` (git-ignored) and finish with a short "Choices" note (what was included or dropped and why) plus any "Questions".
+- Defaults: 1 page, English. Follow `.github/skills/tailored-cv/SKILL.md`: content goes to `out/cv-<role-or-company>.yml` (git-ignored), rendered to HTML and PDF with `templates/cv/render.py`. Finish with a short "Choices" note (what was included or dropped and why) plus any "Questions".

@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ name }} - CV</title>
+<style>
+  /* Exactly one A4 sheet (210 x 297 mm) with no printer margins; columns carry their own padding. */
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  :root {
+    --bg: #1c2b44;        /* main column */
+    --side: #142037;      /* sidebar */
+    --accent: #7fa8e6;
+    --rule: #3d5a87;
+    --text: #dfe6f0;
+    --muted: #9fb0c8;
+  }
+  html, body { margin: 0; padding: 0; }
+  body { background: #5b6575; font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+         font-size: 8.7pt; line-height: 1.4; color: var(--text); }
+  .page { width: 210mm; height: 297mm; margin: 10mm auto; display: grid;
+          grid-template-columns: 66mm 1fr; grid-template-rows: minmax(0, 1fr);
+          overflow: hidden; background: var(--bg); box-shadow: 0 4px 24px rgba(0,0,0,.45); }
+  body[data-overflow] .page { outline: 4px solid #ff4d4f; }
+  @media print { body { background: none; } .page { margin: 0; box-shadow: none; outline: none !important; } }
+
+  a { color: inherit; text-decoration: none; }
+  strong { color: #fff; font-weight: 600; }
+  ul { margin: 0; padding: 0 0 0 12px; }
+  li { margin: 0 0 3px; padding-left: 2px; }
+  li::marker { color: var(--accent); }
+  p { margin: 0; }
+  p, li { text-align: justify; hyphens: auto; }
+
+  h2 { font-size: 9.6pt; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; color: #fff;
+       margin: 0 0 7px; padding-bottom: 4px; border-bottom: 1.5px solid var(--rule); }
+  section { margin-bottom: 13px; }
+
+  /* Sidebar */
+  aside { background: var(--side); padding: 15mm 7mm 9mm 9mm; display: flex; flex-direction: column;
+          overflow: hidden; min-height: 0; }
+  .contact { list-style: none; padding: 0; }
+  .contact li { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .contact svg { width: 11px; height: 11px; fill: var(--accent); flex: none; }
+  .group { margin-bottom: 7px; }
+  .group h3 { font-size: 7.6pt; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+              color: var(--accent); margin: 0 0 3px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 3px; }
+  .chip { font-size: 7.6pt; padding: 1px 6px; border: 1px solid var(--rule); border-radius: 9px;
+          color: var(--text); white-space: nowrap; }
+  .plain { color: var(--text); }
+  .edu p + p { margin-top: 5px; }
+  .edu .sub { color: var(--muted); }
+  .langs { list-style: none; padding: 0; }
+  .langs li { display: flex; justify-content: space-between; }
+  .langs span { color: var(--muted); }
+  .gdpr { margin-top: auto; font-size: 5.6pt; line-height: 1.35; color: #74839a; }
+
+  /* Main column */
+  main { padding: 15mm 11mm 9mm 9mm; overflow: hidden; min-height: 0; }
+  header { margin-bottom: 14px; }
+  h1 { font-size: 26pt; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #fff;
+       margin: 0; line-height: 1.05; }
+  .headline { color: var(--accent); font-size: 10pt; letter-spacing: .08em; margin-top: 5px; }
+  .job + .job { margin-top: 9px; }
+  .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .job-head h3 { font-size: 9.8pt; color: #fff; margin: 0; }
+  .dates { color: var(--muted); font-size: 8pt; white-space: nowrap; }
+  .role { font-style: italic; color: var(--accent); margin: 0 0 4px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <aside>
+    {% if contact %}
+    <section>
+      <h2>Contact</h2>
+      <ul class="contact">
+        {% for c in contact %}
+        <li>{{ icons.get(c.type, icons.website) | safe }}<a href="{{ c.url }}">{{ c.label }}</a></li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+
+    {% if skills %}
+    <section>
+      <h2>Skills</h2>
+      {% for g in skills %}
+      <div class="group">
+        <h3>{{ g.group }}</h3>
+        <div class="chips">{% for s in g['items'] %}<span class="chip">{{ s }}</span>{% endfor %}</div>
+      </div>
+      {% endfor %}
+    </section>
+    {% endif %}
+
+    {% if certifications %}
+    <section>
+      <h2>Certifications</h2>
+      {% for g in certifications %}
+      <div class="group">
+        <h3>{{ g.group }}</h3>
+        <p class="plain">{{ g['items'] | join(', ') }}</p>
+      </div>
+      {% endfor %}
+    </section>
+    {% endif %}
+
+    {% if education %}
+    <section class="edu">
+      <h2>Education</h2>
+      {% for e in education %}
+      <p><strong>{{ e.degree }}</strong><br><span class="sub">{{ e.school }}{% if e.years %} | {{ e.years }}{% endif %}</span></p>
+      {% endfor %}
+    </section>
+    {% endif %}
+
+    {% if languages %}
+    <section>
+      <h2>Languages</h2>
+      <ul class="langs">
+        {% for l in languages %}<li>{{ l.name }} <span>{{ l.level }}</span></li>{% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+
+    {% if gdpr %}<p class="gdpr">{{ gdpr }}</p>{% endif %}
+  </aside>
+
+  <main>
+    <header>
+      <h1>{{ name }}</h1>
+      <p class="headline">{{ headline }}</p>
+    </header>
+
+    {% if profile %}
+    <section>
+      <h2>Profile</h2>
+      <p>{{ profile }}</p>
+    </section>
+    {% endif %}
+
+    {% if experience %}
+    <section>
+      <h2>Experience</h2>
+      {% for job in experience %}
+      <div class="job">
+        <div class="job-head"><h3>{{ job.company }}</h3><span class="dates">{{ job.dates }}</span></div>
+        <p class="role">{{ job.role }}</p>
+        <ul>
+          {% for b in job.bullets %}
+          <li>{% if b.title %}<strong>{{ b.title }}:</strong> {% endif %}{{ b.text }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+    </section>
+    {% endif %}
+
+    {% if projects %}
+    <section>
+      <h2>Projects</h2>
+      {% for p in projects %}
+      <div class="job">
+        <div class="job-head"><h3>{{ p.name }}</h3>{% if p.tech %}<span class="dates">{{ p.tech }}</span>{% endif %}</div>
+        <ul>{% for b in p.bullets %}<li>{{ b }}</li>{% endfor %}</ul>
+      </div>
+      {% endfor %}
+    </section>
+    {% endif %}
+  </main>
+</div>
+<script>
+  // Flags content that does not fit the A4 sheet (red outline on screen, data-overflow) and reports the
+  // empty space left at the bottom of each column in mm (data-free) so render.py can ask for more content.
+  const over = [...document.querySelectorAll('aside, main')].filter(e => e.scrollHeight > e.clientHeight + 1);
+  if (over.length) document.body.dataset.overflow = over.map(e => e.tagName.toLowerCase()).join(' ');
+  const mm = px => Math.max(0, Math.round(px * 25.4 / 96));
+  const bottom = el => el.getBoundingClientRect().bottom;
+  const inner = el => bottom(el) - parseFloat(getComputedStyle(el).paddingBottom);
+  const main = document.querySelector('main'), aside = document.querySelector('aside');
+  const gdpr = aside.querySelector('.gdpr');
+  const sideContent = [...aside.children].filter(e => e !== gdpr).pop();
+  const sideFree = (gdpr ? gdpr.getBoundingClientRect().top - 8 : inner(aside)) - (sideContent ? bottom(sideContent) : 0);
+  document.body.dataset.free = `main=${mm(inner(main) - bottom(main.lastElementChild))} sidebar=${mm(sideFree)}`;
+</script>
+</body>
+</html>
