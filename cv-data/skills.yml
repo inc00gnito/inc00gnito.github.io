@@ -3,10 +3,10 @@
 # Set `site: false` on a group or skill (long form) to keep it off the website.
 groups:
   - name: Languages
-    skills: [C#, Python, TypeScript, PowerShell, SQL (T-SQL)]
+    skills: [C#, Python, TypeScript, PowerShell, HCL, SQL (T-SQL)]
   - name: Frameworks & Data
     skills: [.NET, EF Core, SQL Server, Azure Cosmos DB, Angular, Vue]
   - name: Cloud & DevOps
-    skills: [Azure, Azure AI Services, GitHub Actions, CI/CD, Jenkins, Jenkins Configuration as Code (JCasC), Docker, IssueOps, Git]
+    skills: [Azure, Azure AI Services, Azure DevOps, GitHub Actions, CI/CD, Terraform, Azure Bicep, Infrastructure as Code (IaC), Jenkins, Jenkins Configuration as Code (JCasC), Docker, IssueOps, Git]
   - name: Practices
-    skills: [CQRS, Microservices, Event-Driven Architecture, Domain-Driven Design, Agile/Scrum]
+    skills: [CQRS, Microservices, Event-Driven Architecture, Domain-Driven Design (DDD), Agile/Scrum, Test-Driven Development (TDD), Behavior-Driven Development (BDD)]
