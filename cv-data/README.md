@@ -27,5 +27,6 @@ GitHub Actions runs `tools/build_site.py` on every deploy. It renders About, "Cu
 - Dates are `YYYY-MM`; use `end: present` for current roles.
 - Each achievement has a unique `id`, a `title`, a `text` and `tags` for filtering. Optional: `metrics`, `tech`.
 - Polished `text` is optional. Jot rough `facts` (bullets, messy is fine) and have Copilot write the wording when building a CV. Once you like a phrasing, paste it into `text` to reuse it.
+- Write `text` impact-first: what changed for the team, client or users, then how. When no impact is known, describe the work plainly rather than inventing one. The full rule is "Impact-first wording" in `.github/agents/cv-assistant.agent.md`.
 - Keep adding detail here even if it is too long for a CV; trim when writing the CV.
 - Empty fields are prompts for things to fill in later.
